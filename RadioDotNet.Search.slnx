@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RadioDotNet.Search/RadioDotNet.Search.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RadioDotNet.Search.Tests/RadioDotNet.Search.Tests.csproj" />
+  </Folder>
+</Solution>

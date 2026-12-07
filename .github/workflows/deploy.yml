@@ -1,0 +1,74 @@
+name: Deploy image
+
+# Infrastructure settings belong in Actions secrets, never in repository files.
+on:
+  workflow_call:
+    inputs:
+      image:
+        required: true
+        type: string
+    secrets:
+      VPS_HOST:
+        required: true
+      VPS_USER:
+        required: true
+      VPS_SSH_KEY:
+        required: true
+      VPS_KNOWN_HOSTS:
+        required: true
+      VPS_DEPLOY_PATH:
+        required: true
+      VPS_PORT:
+        required: false
+  workflow_dispatch:
+    inputs:
+      image:
+        description: 'Full image reference (prefer a sha tag or digest from the image workflow)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy with existing remote Compose configuration
+        env:
+          BOT_IMAGE: ${{ inputs.image }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+          VPS_DEPLOY_PATH: ${{ secrets.VPS_DEPLOY_PATH }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$VPS_HOST"
+          test -n "$VPS_USER"
+          test -n "$VPS_DEPLOY_PATH"
+          test -n "$VPS_SSH_KEY"
+          test -n "$VPS_KNOWN_HOSTS"
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$VPS_SSH_KEY" > "$HOME/.ssh/deploy_key"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/deploy_key" "$HOME/.ssh/known_hosts"
+          REMOTE_COMMAND=$(python3 - <<'PY'
+          import os, shlex
+          image = shlex.quote(os.environ['BOT_IMAGE'])
+          path = shlex.quote(os.environ['VPS_DEPLOY_PATH'])
+          print(f'cd {path} && export BOT_IMAGE={image} && '
+                'docker compose pull bot && '
+                'docker compose up -d --no-build --wait --wait-timeout 600 bot && '
+                'docker compose ps bot')
+          PY
+          )
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 -p "$VPS_PORT" -i "$HOME/.ssh/deploy_key" \
+            "$VPS_USER@$VPS_HOST" "$REMOTE_COMMAND"

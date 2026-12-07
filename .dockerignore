@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!global.json
+!Directory.Build.props
+!NuGet.Config
+!src/
+!src/RadioDotNet.Search/
+!src/RadioDotNet.Search/**
+**/bin
+**/obj
