@@ -9,4 +9,7 @@
     <PackageReference Include="YamlDotNet" Version="18.1.1" />
     <PackageReference Include="Lucene.Net.Analysis.Common" Version="4.8.0-beta00017" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Vocabulary/reviewed-pairs.json" LogicalName="RadioDotNet.Search.ReviewedVocabulary.json" />
+  </ItemGroup>
 </Project>

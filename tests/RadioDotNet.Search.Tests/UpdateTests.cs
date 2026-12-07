@@ -2,6 +2,7 @@ using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace RadioDotNet.Search.Tests;
@@ -68,6 +69,34 @@ public sealed class UpdateTests
         Assert.Equal(downloads, handler.Downloads);
         Assert.NotEmpty(fixture.Engine.Search("Redis").Hits);
         Assert.All(handler.Requests.Where(r => r.Host != "api.github.com"), r => Assert.False(r.Authorized));
+    }
+
+    [Fact]
+    public async Task OldNormalizationVersionRebuildsFromCacheWithoutLosingStatistics()
+    {
+        using var fixture = new ArchiveFixture();
+        using var handler = new FakeGitHub { Transcript = "1 2 \"A\" Финалайзеры" };
+        using var http = new HttpClient(handler);
+        var archive = new GitHubArchive(http, NullLogger<GitHubArchive>.Instance);
+        await archive.Update(fixture.Directory, false, default);
+        var downloads = handler.Downloads;
+        var statistics = new QueryStatisticsStore(Path.Combine(fixture.Directory, "statistics.sqlite3"));
+        statistics.Record(1, "finalizer", true);
+        using (var db = new SqliteConnection(new SqliteConnectionStringBuilder
+        {
+            DataSource = fixture.Index,
+            Pooling = false
+        }.ToString()))
+        {
+            db.Open();
+            using var command = db.CreateCommand();
+            command.CommandText = "UPDATE metadata SET value='3' WHERE key='schema_version'";
+            command.ExecuteNonQuery();
+        }
+        Assert.True((await archive.Update(fixture.Directory, false, default)).Changed);
+        Assert.Equal(downloads, handler.Downloads);
+        Assert.NotEmpty(fixture.Engine.Search("finalizer").Hits);
+        Assert.Equal(1, statistics.Report(7).Total);
     }
 
     [Fact]

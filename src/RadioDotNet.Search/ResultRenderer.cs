@@ -89,12 +89,11 @@ public static partial class ResultRenderer
     {
         text = Whitespace().Replace(text, " ").Trim();
         var words = TextNormalizer.Tokens(query).ToHashSet();
-        var firstMatch = HighlightWord().Matches(text).FirstOrDefault(m =>
-            TextNormalizer.Tokens(m.Value).Any(words.Contains));
+        var firstMatch = MatchingSpans(text, words).FirstOrDefault();
         var prefix = "";
-        if (firstMatch is not null && firstMatch.Index > length / 2 && text.Length > length)
+        if (firstMatch.Length > 0 && firstMatch.Start > length / 2 && text.Length > length)
         {
-            var start = Math.Max(0, firstMatch.Index - length / 3);
+            var start = Math.Max(0, firstMatch.Start - length / 3);
             if (char.IsLowSurrogate(text[start])) start--;
             text = text[start..];
             prefix = "…";
@@ -102,14 +101,29 @@ public static partial class ResultRenderer
         text = Clip(text, length - prefix.Length);
         var output = new StringBuilder(prefix);
         var offset = 0;
-        foreach (Match match in HighlightWord().Matches(text))
+        foreach (var match in MatchingSpans(text, words))
         {
-            output.Append(Escape(text[offset..match.Index]));
-            var value = Escape(match.Value);
-            output.Append(TextNormalizer.Tokens(match.Value).Any(words.Contains) ? $"<b>{value}</b>" : value);
-            offset = match.Index + match.Length;
+            output.Append(Escape(text[offset..match.Start]));
+            output.Append("<b>").Append(Escape(text.Substring(match.Start, match.Length))).Append("</b>");
+            offset = match.Start + match.Length;
         }
         return output.Append(Escape(text[offset..])).ToString();
+    }
+
+    private static IEnumerable<(int Start, int Length)> MatchingSpans(string text, HashSet<string> query)
+    {
+        var words = HighlightWord().Matches(text).ToArray();
+        for (var i = 0; i < words.Length; i++)
+            for (var count = 1; count <= 3 && i + count <= words.Length; count++)
+            {
+                var start = words[i].Index;
+                var end = words[i + count - 1].Index + words[i + count - 1].Length;
+                var normalized = TextNormalizer.Tokens(text[start..end]);
+                if (normalized.Length != 1 || !query.Contains(normalized[0])) continue;
+                yield return (start, end - start);
+                i += count - 1;
+                break;
+            }
     }
 
     private static string Escape(string value) => WebUtility.HtmlEncode(value);

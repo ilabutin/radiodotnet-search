@@ -44,6 +44,48 @@ public sealed class SearchTests(ArchiveFixture fixture) : IClassFixture<ArchiveF
     public void CommonWhisperVariantsNormalizeEqually(string left, string right) =>
         Assert.Equal(TextNormalizer.Normalize(left), TextNormalizer.Normalize(right));
 
+    [Theory]
+    [InlineData("финалайзер")]
+    [InlineData("финалайзерами")]
+    [InlineData("файналайзера")]
+    [InlineData("финализаторов")]
+    [InlineData("finalizers")]
+    [InlineData("Finaliser")]
+    public void FinalizerVariantsHaveTheSameNormalizedForm(string query) =>
+        Assert.Equal(TextNormalizer.Normalize("finalizer"), TextNormalizer.Normalize(query));
+
+    [Fact]
+    public void FinalizerSynonymsProduceIdenticalEpisodesRankingAndTimestamps()
+    {
+        var path = Path.Combine(fixture.Directory, "synonyms.sqlite3");
+        SearchIndex.Build([
+            new Episode(1, "Finalizer queue") { Segments = [new(10, 20, "", "The finalizer releases resources")] },
+            new Episode(2, "Управление памятью") { Segments = [new(100, 110, "", "Поговорим о финалайзерах")] },
+            new Episode(3, "Темы") { Topics = [new(180, "Очередь финализаторов", [])] }
+        ], path);
+        var engine = new SearchEngine(path);
+        var expected = engine.Search("finalizer");
+        Assert.Equal(3, expected.Hits.Length);
+        foreach (var query in new[] { "финалайзер", "финалайзерами", "финализатор", "finalizers" })
+        {
+            var actual = engine.Search(query);
+            Assert.Equal(expected.Hits.Select(h => (h.Number, h.Score)), actual.Hits.Select(h => (h.Number, h.Score)));
+            Assert.Equal(expected.Hits.SelectMany(h => h.Moments), actual.Hits.SelectMany(h => h.Moments),
+                new MomentComparer());
+        }
+        Assert.Contains("<b>финалайзерах</b>", System.Net.WebUtility.HtmlDecode(
+            ResultRenderer.Excerpt("Поговорим о финалайзерах", "finalizer", 100)));
+        Assert.NotEqual(TextNormalizer.Normalize("finalizer"), TextNormalizer.Normalize("финальный"));
+    }
+
+    private sealed class MomentComparer : IEqualityComparer<Moment>
+    {
+        public bool Equals(Moment? a, Moment? b) => a is not null && b is not null
+            && a.Start == b.Start && a.End == b.End && a.Subject == b.Subject && a.Excerpt == b.Excerpt
+            && a.MetadataOnly == b.MetadataOnly && a.Score == b.Score && a.Links.SequenceEqual(b.Links);
+        public int GetHashCode(Moment moment) => HashCode.Combine(moment.Start, moment.End, moment.Subject);
+    }
+
     [Fact]
     public void UserInputCannotInjectFtsOperators() =>
         Assert.Empty(fixture.Engine.Search("\" OR body:NEAR(nothing)").Hits);

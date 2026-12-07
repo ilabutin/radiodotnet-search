@@ -5,7 +5,7 @@ namespace RadioDotNet.Search;
 
 public static class SearchIndex
 {
-    public const string SchemaVersion = "3";
+    public const string SchemaVersion = "5";
 
     public static IEnumerable<(Segment[] Segments, Topic? Topic)> Windows(Episode episode)
     {

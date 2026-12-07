@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -43,6 +44,20 @@ public static class Program
                     if (json) Console.WriteLine(JsonSerializer.Serialize(result, Json));
                     else Print(result);
                     return 0;
+                case "analyze-vocabulary":
+                    var output = TakeOption(arguments, "--output") ?? Path.Combine(directory, "vocabulary-candidates.json");
+                    var countText = TakeOption(arguments, "--limit") ?? "200";
+                    if (!int.TryParse(countText, out var count) || count is < 1 or > 2000)
+                        throw new ArgumentException("--limit must be between 1 and 2000");
+                    RequireNoArguments(arguments);
+                    var cachedEpisodes = CachedArchive.Load(directory);
+                    var report = VocabularyAnalyzer.Analyze(cachedEpisodes, count);
+                    Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
+                    await File.WriteAllTextAsync(output, JsonSerializer.Serialize(report,
+                        new JsonSerializerOptions(Json) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }), shutdown.Token);
+                    Console.WriteLine($"Analyzed {report.Episodes} episodes, {report.Segments} utterances; " +
+                        $"{report.Candidates.Length} candidates saved to {output}");
+                    return 0;
                 case "health":
                     RequireNoArguments(arguments);
                     var heartbeat = Path.Combine(directory, "heartbeat");
@@ -73,6 +88,7 @@ public static class Program
                         RadioDotNet.Search [.NET 10]
                           update [--force]                  Import public GitHub sources
                           search "query" [--limit 10] [--json]
+                          analyze-vocabulary [--output FILE] [--limit 200]
                           bot                               Run Telegram bot and periodic importer
                           health                            Check polling heartbeat and index
                         Global option: --data-dir PATH (default: DATA_DIR or ./data)

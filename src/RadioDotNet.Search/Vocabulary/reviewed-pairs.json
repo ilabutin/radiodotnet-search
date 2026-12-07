@@ -1,0 +1,552 @@
+[
+  {
+    "Term": "address",
+    "Variant": "адресу",
+    "Decision": "add"
+  },
+  {
+    "Term": "argument",
+    "Variant": "аргументы",
+    "Decision": "add"
+  },
+  {
+    "Term": "async",
+    "Variant": "асинк",
+    "Decision": "add"
+  },
+  {
+    "Term": "attribute",
+    "Variant": "атрибуты",
+    "Decision": "add"
+  },
+  {
+    "Term": "Azure",
+    "Variant": "ажур",
+    "Decision": "add"
+  },
+  {
+    "Term": "Base",
+    "Variant": "базе",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Base64",
+    "Variant": "базе",
+    "Decision": "reject"
+  },
+  {
+    "Term": "benchmark",
+    "Variant": "бенчмарков",
+    "Decision": "add"
+  },
+  {
+    "Term": "Blazor",
+    "Variant": "блейзера",
+    "Decision": "add"
+  },
+  {
+    "Term": "Blog",
+    "Variant": "блог",
+    "Decision": "add"
+  },
+  {
+    "Term": "class",
+    "Variant": "класс",
+    "Decision": "add"
+  },
+  {
+    "Term": "Classic",
+    "Variant": "классик",
+    "Decision": "add"
+  },
+  {
+    "Term": "Client",
+    "Variant": "клиент",
+    "Decision": "add"
+  },
+  {
+    "Term": "collector",
+    "Variant": "коллектор",
+    "Decision": "add"
+  },
+  {
+    "Term": "command",
+    "Variant": "команды",
+    "Decision": "add"
+  },
+  {
+    "Term": "commit",
+    "Variant": "коммиты",
+    "Decision": "add"
+  },
+  {
+    "Term": "community",
+    "Variant": "комьюнити",
+    "Decision": "add"
+  },
+  {
+    "Term": "Component",
+    "Variant": "компонентов",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Config",
+    "Variant": "конфиг",
+    "Decision": "reject"
+  },
+  {
+    "Term": "constant",
+    "Variant": "константы",
+    "Decision": "add"
+  },
+  {
+    "Term": "Constructor",
+    "Variant": "конструктором",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Container",
+    "Variant": "контейнер",
+    "Decision": "reject"
+  },
+  {
+    "Term": "content",
+    "Variant": "контент",
+    "Decision": "add"
+  },
+  {
+    "Term": "context",
+    "Variant": "контекста",
+    "Decision": "add"
+  },
+  {
+    "Term": "Control",
+    "Variant": "контроля",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Controller",
+    "Variant": "контроллерах",
+    "Decision": "add"
+  },
+  {
+    "Term": "Core",
+    "Variant": "коре",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Desktop",
+    "Variant": "десктопа",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Developer",
+    "Variant": "девелоперы",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Diagnostic",
+    "Variant": "диагностики",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Diagnostics",
+    "Variant": "диагностики",
+    "Decision": "reject"
+  },
+  {
+    "Term": "dispose",
+    "Variant": "диспоуз",
+    "Decision": "add"
+  },
+  {
+    "Term": "Docker",
+    "Variant": "докер",
+    "Decision": "add"
+  },
+  {
+    "Term": "Document",
+    "Variant": "документ",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Dot Net",
+    "Variant": "дотнету",
+    "Decision": "reject"
+  },
+  {
+    "Term": "dotnet",
+    "Variant": "дотнету",
+    "Decision": "add"
+  },
+  {
+    "Term": "dotnet.ru",
+    "Variant": "дотнету",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Dynamic",
+    "Variant": "динамик",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Experimental",
+    "Variant": "экспериментальный",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Extension",
+    "Variant": "экстеншн",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Format",
+    "Variant": "форматами",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Generator",
+    "Variant": "генераторы",
+    "Decision": "reject"
+  },
+  {
+    "Term": "generators",
+    "Variant": "генераторы",
+    "Decision": "add"
+  },
+  {
+    "Term": "GitHub",
+    "Variant": "гитхабе",
+    "Decision": "add"
+  },
+  {
+    "Term": "good",
+    "Variant": "годом",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Host",
+    "Variant": "хоста",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Index",
+    "Variant": "индексы",
+    "Decision": "add"
+  },
+  {
+    "Term": "Interop",
+    "Variant": "интеропами",
+    "Decision": "add"
+  },
+  {
+    "Term": "JSON",
+    "Variant": "джона",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Kubernetes",
+    "Variant": "кубернетес",
+    "Decision": "add"
+  },
+  {
+    "Term": "Kubernetes",
+    "Variant": "кубернетис",
+    "Decision": "add"
+  },
+  {
+    "Term": "link",
+    "Variant": "линку",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Linux",
+    "Variant": "линуксе",
+    "Decision": "add"
+  },
+  {
+    "Term": "list",
+    "Variant": "лист",
+    "Decision": "add"
+  },
+  {
+    "Term": "lock",
+    "Variant": "лока",
+    "Decision": "reject"
+  },
+  {
+    "Term": "matching",
+    "Variant": "матчинга",
+    "Decision": "add"
+  },
+  {
+    "Term": "Method",
+    "Variant": "метод",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Microsoft",
+    "Variant": "майкрософте",
+    "Decision": "add"
+  },
+  {
+    "Term": "Microsoft",
+    "Variant": "микрософта",
+    "Decision": "add"
+  },
+  {
+    "Term": "Model",
+    "Variant": "модель",
+    "Decision": "reject"
+  },
+  {
+    "Term": "monitor",
+    "Variant": "мониторит",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Nuget",
+    "Variant": "нугет",
+    "Decision": "add"
+  },
+  {
+    "Term": "null",
+    "Variant": "нуля",
+    "Decision": "reject"
+  },
+  {
+    "Term": "nullable",
+    "Variant": "нуллабл",
+    "Decision": "add"
+  },
+  {
+    "Term": "Patch",
+    "Variant": "патчами",
+    "Decision": "reject"
+  },
+  {
+    "Term": "pattern",
+    "Variant": "паттернами",
+    "Decision": "add"
+  },
+  {
+    "Term": "performance",
+    "Variant": "перформансу",
+    "Decision": "add"
+  },
+  {
+    "Term": "Plan",
+    "Variant": "планы",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Platform",
+    "Variant": "платформа",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Podcast",
+    "Variant": "подкаст",
+    "Decision": "add"
+  },
+  {
+    "Term": "pool",
+    "Variant": "пол",
+    "Decision": "reject"
+  },
+  {
+    "Term": "POST",
+    "Variant": "пост",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Problem",
+    "Variant": "проблем",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Problem",
+    "Variant": "проблемы",
+    "Decision": "reject"
+  },
+  {
+    "Term": "process",
+    "Variant": "процессе",
+    "Decision": "add"
+  },
+  {
+    "Term": "Product",
+    "Variant": "продуктах",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Program",
+    "Variant": "программе",
+    "Decision": "add"
+  },
+  {
+    "Term": "Property",
+    "Variant": "проперти",
+    "Decision": "add"
+  },
+  {
+    "Term": "Protocol",
+    "Variant": "протоколы",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Proxy",
+    "Variant": "прокси",
+    "Decision": "reject"
+  },
+  {
+    "Term": "pull",
+    "Variant": "пул",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Python",
+    "Variant": "питон",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Raider",
+    "Variant": "райдере",
+    "Decision": "reject"
+  },
+  {
+    "Term": "record",
+    "Variant": "рекорды",
+    "Decision": "add"
+  },
+  {
+    "Term": "reference",
+    "Variant": "референса",
+    "Decision": "add"
+  },
+  {
+    "Term": "repository",
+    "Variant": "репозиториях",
+    "Decision": "add"
+  },
+  {
+    "Term": "request",
+    "Variant": "реквесты",
+    "Decision": "add"
+  },
+  {
+    "Term": "ReSharper",
+    "Variant": "решапер",
+    "Decision": "add"
+  },
+  {
+    "Term": "ReSharper",
+    "Variant": "решарпер",
+    "Decision": "add"
+  },
+  {
+    "Term": "Rider",
+    "Variant": "райдере",
+    "Decision": "add"
+  },
+  {
+    "Term": "Roslyn",
+    "Variant": "рослин",
+    "Decision": "add"
+  },
+  {
+    "Term": "Server",
+    "Variant": "сервера",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Service",
+    "Variant": "сервисом",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Span",
+    "Variant": "спаны",
+    "Decision": "add"
+  },
+  {
+    "Term": "STANDARD",
+    "Variant": "стандарт",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Start",
+    "Variant": "старте",
+    "Decision": "reject"
+  },
+  {
+    "Term": "string",
+    "Variant": "стринг",
+    "Decision": "add"
+  },
+  {
+    "Term": "Studio",
+    "Variant": "студии",
+    "Decision": "reject"
+  },
+  {
+    "Term": "style",
+    "Variant": "стиле",
+    "Decision": "reject"
+  },
+  {
+    "Term": "System",
+    "Variant": "систем",
+    "Decision": "reject"
+  },
+  {
+    "Term": "System",
+    "Variant": "системах",
+    "Decision": "reject"
+  },
+  {
+    "Term": "Target",
+    "Variant": "таргетах",
+    "Decision": "reject"
+  },
+  {
+    "Term": "task",
+    "Variant": "таску",
+    "Decision": "add"
+  },
+  {
+    "Term": "test",
+    "Variant": "тестами",
+    "Decision": "add"
+  },
+  {
+    "Term": "Text",
+    "Variant": "тексте",
+    "Decision": "reject"
+  },
+  {
+    "Term": "token",
+    "Variant": "токен",
+    "Decision": "add"
+  },
+  {
+    "Term": "token",
+    "Variant": "токеном",
+    "Decision": "add"
+  },
+  {
+    "Term": "Tool",
+    "Variant": "толя",
+    "Decision": "reject"
+  },
+  {
+    "Term": "tuple",
+    "Variant": "туплы",
+    "Decision": "add"
+  },
+  {
+    "Term": "Visual Studio",
+    "Variant": "визуал студия",
+    "Decision": "add"
+  }
+]
