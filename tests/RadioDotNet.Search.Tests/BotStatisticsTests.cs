@@ -55,4 +55,27 @@ public sealed class BotStatisticsTests
         Assert.Equal(1, report.WithoutResults);
         Assert.Equal([new("native aot", 1), new PopularQuery("несуществующееслово", 1)], report.Top);
     }
+
+    [Fact]
+    public async Task GroupSearchAndStatisticsUseQueryWithoutOwnMention()
+    {
+        using var fixture = new ArchiveFixture();
+        var store = new QueryStatisticsStore(Path.Combine(fixture.Directory, "statistics.sqlite3"));
+        using var stub = new TelegramStub();
+        using var http = new HttpClient(stub);
+        var bot = new TelegramBotClient("123456:example-token-for-tests", http);
+        var archive = new GitHubArchive(http, NullLogger<GitHubArchive>.Instance);
+        using var worker = new BotWorker(new BotOptions("", fixture.Directory, TimeSpan.FromDays(1), new HashSet<long>()),
+            archive, store, NullLogger<BotWorker>.Instance);
+        var update = Incoming(10, 1, "@ExampleBot Native AOT");
+        update.Message!.Chat.Type = ChatType.Supergroup;
+        await worker.Handle(bot, update, default, "ExampleBot");
+        var report = store.Report(7);
+        Assert.Equal(1, report.Total);
+        Assert.Equal(0, report.WithoutResults);
+        Assert.Equal("native aot", Assert.Single(report.Top).Query);
+
+        await worker.Handle(bot, Incoming(11, 2, "@ExampleBot"), default, "ExampleBot");
+        Assert.Equal(1, store.Report(7).Total);
+    }
 }

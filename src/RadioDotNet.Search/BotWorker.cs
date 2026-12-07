@@ -52,7 +52,7 @@ public sealed class BotWorker(
         var me = await bot.GetMe(stoppingToken);
         logger.LogInformation("Bot @{Username} started", me.Username);
         using var lifetime = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
-        var polling = Poll(bot, lifetime.Token);
+        var polling = Poll(bot, me.Username, lifetime.Token);
         var importing = UpdatePeriodically(lifetime.Token);
         // A fatal polling error must stop the worker even while the importer is sleeping.
         await Task.WhenAny(polling, importing);
@@ -80,7 +80,7 @@ public sealed class BotWorker(
         }
     }
 
-    private async Task Poll(ITelegramBotClient bot, CancellationToken ct)
+    private async Task Poll(ITelegramBotClient bot, string? username, CancellationToken ct)
     {
         var offset = 0;
         while (!ct.IsCancellationRequested)
@@ -91,7 +91,7 @@ public sealed class BotWorker(
                     allowedUpdates: [UpdateType.Message, UpdateType.CallbackQuery], cancellationToken: ct);
                 foreach (var update in updates)
                 {
-                    try { await Handle(bot, update, ct); }
+                    try { await Handle(bot, update, ct, username); }
                     catch (Exception ex) when (!ct.IsCancellationRequested)
                     {
                         logger.LogWarning("Could not handle Telegram update ({Error})", ex.GetType().Name);
@@ -110,7 +110,8 @@ public sealed class BotWorker(
         }
     }
 
-    internal async Task Handle(ITelegramBotClient bot, Update update, CancellationToken ct)
+    internal async Task Handle(ITelegramBotClient bot, Update update, CancellationToken ct,
+        string? username = null)
     {
         if (update.CallbackQuery is { Data: { } data, Message: { } message } callback)
         {
@@ -138,6 +139,7 @@ public sealed class BotWorker(
             return;
         }
         if (update.Message is not { Text: { } text, From: { } user } incoming) return;
+        text = BotMention.Remove(text, username);
         string? adminReply;
         try { adminReply = adminStatistics.Reply(text, user.Id, incoming.Chat.Type == ChatType.Private); }
         catch (Exception ex)
