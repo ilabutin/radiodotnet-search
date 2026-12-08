@@ -24,6 +24,10 @@ public static class Program
         {
             switch (command)
             {
+                case "version" or "--version":
+                    RequireNoArguments(arguments);
+                    Console.WriteLine(BuildVersion.Commit);
+                    return 0;
                 case "update":
                     var force = arguments.Remove("--force");
                     RequireNoArguments(arguments);
@@ -91,6 +95,7 @@ public static class Program
                           analyze-vocabulary [--output FILE] [--limit 200]
                           bot                               Run Telegram bot and periodic importer
                           health                            Check polling heartbeat and index
+                          version                           Print the Git commit of this build
                         Global option: --data-dir PATH (default: DATA_DIR or ./data)
                         """);
                     return 0;

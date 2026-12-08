@@ -80,9 +80,10 @@ public sealed class BotWorker(
         }
     }
 
-    private async Task Poll(ITelegramBotClient bot, string? username, CancellationToken ct)
+    internal async Task Poll(ITelegramBotClient bot, string? username, CancellationToken ct)
     {
         var offset = 0;
+        var startupNotified = false;
         while (!ct.IsCancellationRequested)
         {
             try
@@ -100,6 +101,11 @@ public sealed class BotWorker(
                 }
                 await System.IO.File.WriteAllTextAsync(
                     Path.Combine(options.DataDirectory, "heartbeat"), DateTimeOffset.UtcNow.ToString("O"), ct);
+                if (!startupNotified)
+                {
+                    startupNotified = true;
+                    await StartupNotifier.Notify(bot, options.AdminIds, BuildVersion.Commit, logger, ct);
+                }
             }
             catch (ApiRequestException ex) when (ex.ErrorCode is 401 or 409) { throw; }
             catch (Exception ex) when (!ct.IsCancellationRequested)

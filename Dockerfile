@@ -4,7 +4,8 @@ COPY global.json Directory.Build.props NuGet.Config ./
 COPY src/RadioDotNet.Search/RadioDotNet.Search.csproj src/RadioDotNet.Search/packages.lock.json ./src/RadioDotNet.Search/
 RUN dotnet restore src/RadioDotNet.Search/RadioDotNet.Search.csproj --locked-mode --configfile NuGet.Config
 COPY src/RadioDotNet.Search/ ./src/RadioDotNet.Search/
-RUN dotnet publish src/RadioDotNet.Search/RadioDotNet.Search.csproj --no-restore -c Release -o /app/publish /p:UseAppHost=false
+ARG GIT_COMMIT=unknown
+RUN dotnet publish src/RadioDotNet.Search/RadioDotNet.Search.csproj --no-restore -c Release -o /app/publish /p:UseAppHost=false /p:SourceRevisionId="$GIT_COMMIT"
 
 FROM mcr.microsoft.com/dotnet/runtime:10.0
 ENV DATA_DIR=/data \
